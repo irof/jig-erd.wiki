@@ -1,8 +1,84 @@
-# 出力サンプル
+# 実行例
 
-## system-sekkei/library
+SpringBoot + H2Database での実行例です。
 
-- https://github.com/system-sekkei/library: 42c07645bbc6e41c29e8908745683c471a789870
-- jig-erd: 0.0.1
+- テストコード
+- アプリケーションリスナー
+- Flyway
 
-![system-sekkei/library](https://user-images.githubusercontent.com/615346/89458544-23971880-d7a2-11ea-9203-bafbf5fc899b.png)
+## テストコード
+
+1. `@SpringBootTest`で`DataSource`を受け取るテストを作成する
+2. テストを実行する
+
+```java
+import jig.erd.JigErd;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import javax.sql.DataSource;
+
+@SpringBootTest
+public class ErdTest {
+
+    @Test
+    void run(@Autowired DataSource dataSource) {
+        JigErd.run(dataSource);
+    }
+}
+```
+
+## アプリケーションリスナーで実行する
+
+1. JigErdを継承したApplicationListenerを作成する
+2. アプリケーションを起動する
+
+```java
+package sample;
+
+import jig.erd.JigErd;
+import org.springframework.boot.context.event.ApplicationStartedEvent;
+import org.springframework.context.ApplicationListener;
+import org.springframework.stereotype.Component;
+
+import javax.sql.DataSource;
+
+@Component
+public class JigErdListener extends JigErd implements ApplicationListener<ApplicationStartedEvent> {
+
+    public JigErdListener(DataSource dataSource) {
+        super(dataSource);
+    }
+
+    @Override
+    public void onApplicationEvent(ApplicationStartedEvent event) {
+        run();
+    }
+}
+```
+
+## Flywayで出力する
+
+1. Java-based migrationを作成する
+2. マイグレーションを実行する
+
+```java
+package db.migration;
+
+import jig.erd.JigErd;
+import org.flywaydb.core.api.migration.BaseJavaMigration;
+import org.flywaydb.core.api.migration.Context;
+import org.springframework.jdbc.datasource.SingleConnectionDataSource;
+
+import javax.sql.DataSource;
+
+public class R__JigErd extends BaseJavaMigration {
+
+    @Override
+    public void migrate(Context context) {
+        DataSource dataSource = new SingleConnectionDataSource(context.getConnection(), true);
+        new JigErd(dataSource).run();
+    }
+}
+```

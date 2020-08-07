@@ -1,22 +1,3 @@
-# 設定
-
-`jig.properties` ファイルをクラスパスか実行時のカレントディレクトリに配置してください。
-
-```properties
-jig.erd.output.directory=./build
-jig.erd.output.prefix=library-er
-jig.erd.output.format=png
-jig.erd.output.rankdir=LR
-```
-
-|キー|意味|許容する値|設定しない場合のデフォルト|
-|----|----|----|----|
-|`jig.erd.output.directory` |出力先ディレクトリ|任意のディレクトリ |カレントディレクトリ |
-|`jig.erd.output.prefix` |出力ファイル名のプレフィックス|英数、記号（`-_.`） |`jig-erd` |
-|`jig.erd.output.format` |出力ファイルの形式 |`SVG`, `PNG`, `DOT`(テキスト) |`SVG` |
-|`jig.erd.output.rankdir` |ダイアグラムの方向 [参考](https://graphviz.org/doc/info/attrs.html#d:rankdir) |`LR`, `RL`, `TB`, `BT` |`LR` |
-
-
 # 実行例
 
 SpringBoot + H2Database での実行例です。

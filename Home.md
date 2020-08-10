@@ -8,6 +8,8 @@ SpringBoot + H2Database での実行例です。
 
 ## テストコード
 
+テストを実行すると出ます。マイグレーションのテストと言い張ってもいいかもしれません。私は起動テストに入れています。
+
 1. `@SpringBootTest`で`DataSource`を受け取るテストを作成する
 2. テストを実行する
 
@@ -30,6 +32,8 @@ public class ErdTest {
 ```
 
 ## アプリケーションリスナーで実行する
+
+アプリケーションを起動すると出ます。ローカルとか開発時専用。本番でやることはないと思います。
 
 1. JigErdを継承したApplicationListenerを作成する
 2. アプリケーションを起動する
@@ -59,6 +63,8 @@ public class JigErdListener extends JigErd implements ApplicationListener<Applic
 ```
 
 ## Flywayで出力する
+
+以下は `R__` でやっていますが、マイグレーションの間に挟んだらその時のダイアグラムが出せます。嬉しいかどうかは知らない。
 
 1. Java-based migrationを作成する
 2. マイグレーションを実行する
